@@ -1,0 +1,6 @@
+{
+  "input": {
+    "text": "Hello! This is a test of the Chatterbox serverless worker running on RunPod.",
+    "ref_audio_url": "https://podcast.spennington.dev/ref-voice.wav"
+  }
+}
