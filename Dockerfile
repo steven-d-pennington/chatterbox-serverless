@@ -5,9 +5,14 @@ FROM runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04
 
 WORKDIR /app
 
-# Install Chatterbox TTS + fix torchvision compatibility
+# Fix torchvision/torch compatibility, then install Chatterbox
+RUN pip install --no-cache-dir --force-reinstall \
+    torch==2.4.0 \
+    torchvision==0.19.0 \
+    torchaudio==2.4.0 \
+    --index-url https://download.pytorch.org/whl/cu124
+
 RUN pip install --no-cache-dir \
-    torchvision \
     chatterbox-tts \
     runpod \
     requests
